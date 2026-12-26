@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deployment check · playfield-ops</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      background: #f3f5ef;
+      color: #142f2b;
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+    main { width: min(100%, 42rem); }
+    header, footer { display: flex; align-items: center; gap: .75rem; }
+    header { font: bold 1rem monospace; }
+    header::before {
+      content: "";
+      width: 1rem;
+      height: 1rem;
+      background: #147253;
+      box-shadow: .32rem .32rem #9fdb94;
+      margin-right: .25rem;
+    }
+    h1 {
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      line-height: 1.05;
+      letter-spacing: -.055em;
+      margin: 3rem 0 1rem;
+    }
+    p { margin: 0; color: #435d54; font-size: 1.125rem; }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #becdc3;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    code { background: #d3efc8; padding: .3rem .6rem; border-radius: .3rem; }
+    a { color: #146448; text-underline-offset: .25em; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>playfield-ops</header>
+    <h1>Deployment check</h1>
+    <p>Compare this release with the version in the GitHub commit you deployed.</p>
+    <footer>
+      <code>release-001</code>
+      <a href="/healthz">Check server health</a>
+    </footer>
+  </main>
+</body>
+</html>
