@@ -13,11 +13,11 @@ cd deployment-check
 docker compose up --build --wait
 docker compose port web 8080
 curl -fsS http://127.0.0.1:18080/healthz
-curl -fsS http://127.0.0.1:18080/ | grep -F release-001
+curl -fsS http://127.0.0.1:18080/ | grep -F release-002
 docker compose down
 ```
 
-Expect `127.0.0.1:18080`, `ok` and the release marker from the current checkout.
+Expect `127.0.0.1:18080`, `ok` and a blue `release-002` badge in the browser.
 The image runs Nginx as the `nginx` user. Its health check reads both the page
 and the health endpoint. Other paths return 404.
 
@@ -56,8 +56,10 @@ and IPv6 on both 18080 and 18081. Keep Funnel disabled for this app.
 
 ## Repeat and roll back
 
-Change the marker in a second reviewed commit, deploy again and verify the
-new SHA in Coolify and the new marker over the tailnet. To roll back, revert
+For the second deployment, use the existing application and Serve mapping.
+Compare the new SHA in Coolify with GitHub and check that the green
+`release-001` badge has changed to a blue `release-002` badge over the tailnet.
+Repeat the health check at `/healthz`. To roll back, revert
 that change in Git and deploy the reviewed revert. For a full teardown,
 remove this Serve mapping first, then stop the application in Coolify.
 
